@@ -1,0 +1,62 @@
+/* ==========================================================================
+   LUMINA: Echoes of Astalia — Editorial Cinema × Arknights Precision Tokens
+   Alternating Full-Bleed Obsidian Star-Sea & Chalk Paper Surfaces (Zero Card Walls)
+   ========================================================================== */
+
+@import url('../assets/fonts/fonts.css');
+
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('../assets/fonts/BarlowCondensed-SemiBold.ttf') format('truetype');
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Barlow';
+  src: url('../assets/fonts/Barlow-Regular.ttf') format('truetype');
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Dark Cosmic / Obsidian Star-Sea Band */
+  --dark-bg: #070910;
+  --dark-bg-deep: #04060b;
+  --dark-surface: rgba(255, 255, 255, 0.03);
+  --dark-ink: #f1f3f8;
+  --dark-ink-2: #a0a9bf;
+  --dark-ink-muted: #626c84;
+  --dark-rule: rgba(241, 243, 248, 0.14);
+  --dark-rule-strong: rgba(241, 243, 248, 0.32);
+
+  /* Light Editorial / Swiss Chalk Paper Band */
+  --paper-bg: #f4f4f0;
+  --paper-ink: #0d0f16;
+  --paper-ink-2: #464c5c;
+  --paper-ink-muted: #788094;
+  --paper-rule: rgba(13, 15, 22, 0.14);
+  --paper-rule-strong: rgba(13, 15, 22, 0.36);
+
+  /* Signature Signal Accents */
+  --gold: #e6bc5c;
+  --gold-deep: #a87616;
+  --violet: #957bff;
+  --violet-deep: #5336d6;
+  --cyan: #5ad0e6;
+  --cyan-deep: #0b7a91;
+  --danger: #e55b69;
+
+  /* Typography */
+  --font-display: 'Barlow Condensed', 'Syne', 'Manrope', sans-serif;
+  --font-editorial: 'Space Grotesk', 'Manrope', 'DM Sans', sans-serif;
+  --font-body: 'Inter', 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  /* Rhythm & Container */
+  --max-w: 1380px;
+  --gutter: clamp(20px, 4vw, 64px);
+  --nav-h: 64px;
+}
