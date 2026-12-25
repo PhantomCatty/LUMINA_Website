@@ -130,8 +130,8 @@ window.LUMINA_DATA = {
       id: 'idle',
       label: 'Idle',
       tag: 'UTILITY-WEIGHTED DISPATCH',
-      title: 'Autonomous routines without repetitive greedy loops',
-      description: 'IdleBehaviorTree reads behavior definitions from data tables, instantiating FindSmartObjectBehavior, FreeRoamBehavior, or GenericIdleBehavior. Positive utility scores act as weighted sampling probabilities rather than deterministically picking a single max score.',
+      title: 'Utility-weighted autonomous daily routines',
+      description: 'IdleBehaviorTree loads behavior configs from data tables and instantiates FindSmartObjectBehavior, FreeRoamBehavior, or GenericIdleBehavior. Positive utility scores act as random selection weights rather than always picking the single highest score.',
       steps: [
         'Instantiate behavior objects from data tables by BehaviorID convention',
         'Evaluate eligibility and positive utility score per candidate behavior',
