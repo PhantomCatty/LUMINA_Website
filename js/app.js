@@ -152,58 +152,24 @@
   });
 
   /* ------------------------------------------------------------------------
-     4. Act 01: Frameless Widescreen Cinema Theater (Local MP4 + Optional YouTube)
+     4. Act 01: Frameless Widescreen Cinema Theater (Native Local MP4)
      ------------------------------------------------------------------------ */
-  const theaterFrame = document.getElementById('theater-frame');
   const theaterVideo = document.getElementById('theater-video');
   const theaterDesc = document.getElementById('theater-desc');
   const theaterCode = document.getElementById('theater-code');
-  const theaterExtLink = document.getElementById('theater-ext-link');
   const theaterTabs = document.getElementById('theater-tabs');
-
-  function mountYoutubeIframe(clip, targetNode) {
-    if (audio && !audio.paused) audio.pause();
-    if (heroVideo && !heroVideo.paused) heroVideo.pause();
-    const iframe = document.createElement('iframe');
-    iframe.src = `https://www.youtube.com/embed/${clip.youtubeId}?autoplay=1&rel=0`;
-    iframe.title = clip.title;
-    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    iframe.allowFullscreen = true;
-    targetNode.replaceWith(iframe);
-  }
 
   function selectClip(clipId, autoPlay = false) {
     const clip = DATA.footage.find((c) => c.id === clipId) || DATA.footage[0];
-    if (!clip || !theaterFrame || !theaterVideo) return;
+    if (!clip || !theaterVideo) return;
 
-    // Remove any previously mounted YouTube facade/iframe
-    theaterFrame.querySelector('.yt-facade')?.remove();
-    theaterFrame.querySelector('iframe')?.remove();
-
-    if (clip.youtubeId) {
-      theaterVideo.pause();
-      theaterVideo.hidden = true;
-      const facade = document.createElement('div');
-      facade.className = 'yt-facade';
-      facade.innerHTML = `
-        <img src="${clip.poster}" alt="${clip.title}">
-        <button type="button" class="yt-play-trigger">PLAY OFFICIAL TRAILER ON YOUTUBE ▶</button>
-        <a class="yt-direct-link" href="${clip.youtubeUrl}" target="_blank" rel="noopener">OPEN DIRECTLY ON YOUTUBE ↗</a>`;
-      facade.querySelector('button').addEventListener('click', () => mountYoutubeIframe(clip, facade));
-      theaterFrame.appendChild(facade);
-      if (theaterExtLink) {
-        theaterExtLink.href = clip.youtubeUrl;
-        theaterExtLink.hidden = false;
-      }
-      if (autoPlay) mountYoutubeIframe(clip, facade);
-    } else {
-      theaterVideo.hidden = false;
-      theaterVideo.pause();
-      theaterVideo.poster = clip.poster;
-      theaterVideo.src = clip.src;
-      theaterVideo.load();
-      if (theaterExtLink) theaterExtLink.hidden = true;
-      if (autoPlay) theaterVideo.play().catch(() => {});
+    theaterVideo.pause();
+    theaterVideo.poster = clip.poster;
+    theaterVideo.src = clip.src;
+    theaterVideo.load();
+    if (autoPlay) {
+      if (heroVideo && !heroVideo.paused) heroVideo.pause();
+      theaterVideo.play().catch(() => {});
     }
 
     if (theaterDesc) theaterDesc.textContent = clip.description;

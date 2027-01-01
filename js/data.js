@@ -46,10 +46,8 @@ window.LUMINA_DATA = {
       id: 'trailer',
       index: '01',
       title: 'Official English Trailer (Full PV)',
-      subtitle: 'YouTube HD · Official Release',
-      youtubeId: 'Av0l3V_rbjc',
-      youtubeUrl: 'https://www.youtube.com/watch?v=Av0l3V_rbjc',
-      src: 'media/Trailer-short-web.mp4',
+      subtitle: 'Official Release · 1080p Full PV',
+      src: 'media/trailer-en-web.mp4',
       poster: 'media/shots/sofa-clean.jpg',
       description: 'Full official English PV showcasing LUMINA’s desktop wallpaper mode, 2D Live2D streaming room, apartment routines, and narrative premise.'
     },
